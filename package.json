@@ -1,0 +1,44 @@
+{
+  "name": "rose",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rose — a personal command center for Zeno",
+  "author": "Zeno",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k \"vite --host 127.0.0.1 --port 43123 --strictPort\" \"wait-on http://127.0.0.1:43123 && electron . --dev\"",
+    "build": "vite build && node scripts/build-electron.mjs",
+    "start": "electron .",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "test": "node --import tsx --test tests/core.test.ts",
+    "shots": "npm run build && xvfb-run -a -s \"-screen 0 1920x1080x24\" electron . --demo-shots",
+    "self-test": "npm run build && xvfb-run -a electron . --self-test",
+    "dist:win": "npm run build && electron-builder --win nsis --x64",
+    "dist:linux": "npm run build && electron-builder --linux AppImage",
+    "dist:mac": "npm run build && electron-builder --mac dmg"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "node-edge-tts": "^1.2.7",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tesseract.js": "^7.0.0",
+    "three": "^0.170.0",
+    "vosk-browser": "^0.0.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/three": "^0.170.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.0",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.24.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "wait-on": "^8.0.1"
+  }
+}

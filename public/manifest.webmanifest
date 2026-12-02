@@ -1,0 +1,9 @@
+{
+  "name": "Rose",
+  "short_name": "Rose",
+  "start_url": "./#/companion",
+  "display": "standalone",
+  "background_color": "#070308",
+  "theme_color": "#5a0a16",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

@@ -1,0 +1,47 @@
+appId: com.zeno.rose
+productName: Rose
+copyright: Copyright © 2026 Zeno
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+asar: true
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: build/icon.ico
+  artifactName: Rose-Setup-${version}.${ext}
+  signAndEditExecutable: false
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Rose
+  uninstallDisplayName: Rose
+  deleteAppDataOnUninstall: false
+mac:
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+  icon: build/icon.png
+  category: public.app-category.productivity
+  extendInfo:
+    NSMicrophoneUsageDescription: Rose listens for her name and when you tap the microphone. Audio stays on this computer unless you use a cloud speech key.
+    NSCameraUsageDescription: Rose uses the camera only when you ask what she can see.
+linux:
+  target: AppImage
+  icon: build/icon.png
+  category: Utility
+extraMetadata:
+  main: dist-electron/main.js
+publish:
+  provider: github
+  owner: malsw01
+  repo: rose
+  releaseType: release
